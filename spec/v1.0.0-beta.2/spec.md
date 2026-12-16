@@ -94,7 +94,7 @@ The `<type>` **MUST** be lowercase and **MUST** be selected exclusively from the
 * When present, the body **MUST** begin after one blank line following the description.
 * **Requirement by Change Magnitude:** The author **MUST** include a body explaining the detailed *motivation* for the change depending on the magnitude of the change.
   * **Metric Prohibition:** Change magnitude **MUST NOT** be measured in raw metrics such as line count or character count; it **MUST** be evaluated by semantic complexity and architectural impact.
-  * **Exceptions:** The body **MAY** be omitted for clear, self-explanatory changes, such as fixing typos or correcting erroneous constants/numbers in code that were already accurately documented (or vice versa).
+  * **Exceptions:** The body **MAY** be omitted for clear, self-explanatory changes, such as fixing typos or correcting erroneous constants/numbers in code that were already accurately documented (or vice versa). Automated tools (linters) **MAY** omit semantic magnitude checks; enforcement of this requirement is delegated to human code review or repository-specific policies.
 * **Grammatical Mood:** The body **SHOULD** be written in the **imperative mood** when describing the changes applied, while the **indicative mood** **MAY** be used when explaining background context or problem symptoms.
 * **Structure:** The body is free-form and **MAY** consist of an unlimited number of paragraphs separated by a single blank line (newline).
 * Lines **SHOULD** be wrapped at 72 characters.
@@ -104,7 +104,7 @@ The `<type>` **MUST** be lowercase and **MUST** be selected exclusively from the
 * **Syntax:** Each footer **MUST** consist of a word token, followed by the separator `:<space>` (`: `), followed by a string value (inspired by the *git trailer* convention).
 * **Hyphenation:** A footer token **MUST** use `-` in place of whitespace (e.g., `Acked-by`, `BREAKING-CHANGE`). This unambiguously distinguishes the footer section from a multi-paragraph body.
 * **Capitalization:** Standard footer tokens (such as `Fixes:`, `Signed-off-by:`, `Reviewed-by:`, `Acked-by:`, `NACKed-by:`) **MUST** start with an uppercase letter (Sentence-case), **except** `BREAKING-CHANGE:` which **MUST** be all uppercase, or tokens whose external specification dictates otherwise.
-
+* **Multi-line Footers:** A footer value **MAY** span multiple lines. Every continuation line **MUST** begin with a single horizontal tab character (`\t`, `0x09`).
 * **Breaking Change Footer (`BREAKING-CHANGE:`):**
   * When describing the new behavior or removal, the author **MUST** use the **present indicative mood** (e.g., *"The `user_id` field no longer exists"*).
   * When instructing consumers on how to adapt to the change, the author **MUST** use the **imperative mood** (e.g., *"Use `id` instead"*).
@@ -141,6 +141,7 @@ Implementations, linters, and contributors validating LLATTICE commits **MUST** 
 * **Why forbid all uppercase letters and periods in `<description>`?** Allowing exceptions for proper nouns or acronyms creates subjective edge cases. Strictly lowercase descriptions without trailing punctuation keep headers uniform and trivially verifiable by linters.
 * **Why couple `!` and `BREAKING-CHANGE:`?** Requiring both ensures that breaking changes are immediately visible in `git log --oneline` scans while guaranteeing actionable migration instructions in the footer.
 * **Why hyphenate footer tokens (`BREAKING-CHANGE:`)?** Standardizing on hyphenated tokens (`<token>: <value>`) maintains strict compatibility with *git trailer* parsers and prevents multi-paragraph commit bodies from being misparsed as footers.
+* **Why require a single tab (`\t`) for multi-line footers?** Avoid counting spaces manually and ensure each continuation level is represented by a singly byte (`0x09`)
 
 ---
 
