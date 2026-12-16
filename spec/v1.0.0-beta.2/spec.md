@@ -71,6 +71,7 @@ The `<type>` **MUST** be lowercase and **MUST** be selected exclusively from the
 | **`dx`** | Improvements to Developer Experience: linters, formatters, git hooks, devcontainers, local scripts, and **dev-only dependencies**. | Remote CI workflows (use `ci`) or production build tooling (use `build`). |
 | **`ops`** | Operational, infrastructure, or deployment configuration outside application source code (e.g., Terraform, Kubernetes manifests). | Application runtime code (`feat`/`fix`) or CI pipeline definitions (`ci`). |
 | **`revert`** | Reverts a previous commit. **MUST** reference the reverted commit hash(es) in the body or footer. | Partial manual rollbacks that introduce new logic (use `fix` or `refactor`). |
+| **`legal`**| Changes to repository licensing, copyright headers, REUSE compliance, CLAs, or legal notices. | General project documentation or guides (use docs). |
 
 ### 4.2. Scope (`<scope>`) — REQUIRED
 * A scope **MUST** be provided immediately after `<type>` with no whitespace.
