@@ -11,7 +11,7 @@ A strict, unambiguous, and structured commit message specification. Inspired by 
 Most commit conventions leave room for ambiguity—allowing contextless messages or dumping unrelated maintenance tasks into generic buckets like `chore:`. LLATTICE solves this with three core principles:
 
 * **Mandatory Scope:** Every commit must declare its context (`type(scope): subject`), ensuring clear traceability across the codebase.
-* **Explicit Breaking Changes:** Using `!` in the header strictly requires a corresponding `BREAKING CHANGE:` footer—and vice versa. No silent breaks, no incomplete metadata.
+* **Explicit Breaking Changes:** Using `!` in the header strictly requires a corresponding `BREAKING-CHANGE:` footer—and vice versa. No silent breaks, no incomplete metadata.
 * **Zero Catch-All Types:** Generic types like `chore:` are intentionally omitted in favor of well-defined boundaries such as `dx:`, `build:`, and `ci:`.
 
 ---
